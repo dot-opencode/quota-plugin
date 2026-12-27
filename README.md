@@ -10,7 +10,7 @@ Requirements: OpenCode V2 and CLIProxyAPI v8.0.58 with the standalone [quota-api
 - **Sources** (`src/source.ts`, public as `opencode-cpa-quota/source`): a `QuotaSource` lists accounts and fetches quotas for them; sources are independent (one failing never blocks another). The registry lives on `globalThis`, see below.
 - **Built-in CPA source** (`src/sources/cpa/`): the CLIProxyAPI implementation (quota route client, Claude/Codex parsers). The server plugin registers it when both the URL and key are present.
 - **TUI plugin** (`tui.tsx` → `src/tui.tsx`) only displays: it calls `get` once, listens to `changed`, and `/quota` calls `get({ force: true })`. If the server plugin isn't loaded, the footer shows `quota: n/a`.
-- **GUI plugin** (`src/gui.tsx` → `dist/gui-experimental.cjs`) uses the same RPC and formatting helpers for a composer pill and `/quota` refresh command. It listens to `changed` and also reads the snapshot every 5 minutes as a fallback.
+- **GUI plugin** (`gui/plugin.toml`, `gui/init.ts`) is a Psychoscript plugin for OpenCode Desktop: a strip at the bottom of the window, a report dialog and the `/quota` command. It calls the same RPC, listens to `changed`, and also reads the snapshot every 5 minutes as a fallback. Desktop loads only the `gui/` folder, so the helpers shared with the TUI (`format.ts`, `snapshot.ts`) live there.
 
 The env vars below are read by the server plugin (the OpenCode server process).
 
@@ -22,7 +22,7 @@ The package exposes `./server`, `./tui`, and `./gui-experimental` entries. Add i
 { "plugins": ["github:dot-opencode/quota-plugin#release"] }
 ```
 
-The `release` branch contains the latest tagged source plus the prebuilt GUI bundle. A local checkout path works too.
+The `release` branch points at the latest tagged source. A local checkout path works too.
 
 Without the server entry the footer shows `quota: n/a`. Server options (`url`, `refreshSec`) go into the same entry: `{ "package": "...", "options": { ... } }`.
 
@@ -103,15 +103,15 @@ Run `/quota` or use the command palette to open the full report and refresh the 
 
 For Desktop, list the plugin in your global `opencode.json(c)`, not just `cli.json`. The bottom strip shows Claude and Codex icons with color-coded percentages. Click it to see each account's quotas and reset times. Choose **Refresh** in the dialog to update them.
 
-Built against `@opencode/plugin` 2.5.1. OpenCode 2.3.2 loaded GUI plugins in Desktop but not in the standalone web UI. This hasn't been rechecked on 2.5.1.
+Needs OpenCode Desktop with GUI plugin contract 1.22 or newer (checked on 2.6.7). Older Electron-based Desktop versions need plugin version 0.6.2. Desktop asks you to enable the plugin on first run and again after each update; it requests only the `server-rpc` capability. The web UI does not load third-party GUI plugins.
 
-The `release` branch ships the bundle. For a local checkout, run `bun install` followed by `bun run build:gui` before loading the plugin.
+There is no build step: Desktop runs the TypeScript in `gui/` directly. To try a checkout, run `opencode-desktop --plugin-dir ./gui`.
 
 ## Dev
 
-`bun install`, then `bun test`, `bun run typecheck`, and `bun run build:gui` (CI runs all three). The script is not named `build`: npm would then try to prepare the git dependency on install..
+`bun install`, then `bun test` and `bun run typecheck` (CI runs both).
 
-Release: bump `version` in `package.json`, then push a `v<version>` tag. The workflow checks the tag, typechecks and tests the source, builds the GUI bundle, and publishes a GitHub release. It force-updates the `release` branch to a commit on top of the tag that includes `dist/`.
+Release: bump `version` in `package.json` and `gui/plugin.toml`, then push a `v<version>` tag. The workflow checks the tag, typechecks and tests the source, publishes a GitHub release, and force-updates the `release` branch to the tag.
 
 ## License
 

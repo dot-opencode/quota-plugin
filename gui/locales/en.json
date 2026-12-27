@@ -1,0 +1,16 @@
+{
+  "title": "Subscription quotas",
+  "strip.label": "Subscription quotas: {{summary}}",
+  "refresh": "Refresh",
+  "refresh.command": "Show and refresh subscription quotas",
+  "refresh.failed": "Failed to refresh subscription quotas",
+  "status.unavailable": "Quotas unavailable",
+  "status.unconfigured": "Set CPA_URL and CPA_QUOTA_KEY to see quotas.",
+  "status.rejected": "Quota updates paused: {{reason}}. Refresh to retry.",
+  "status.loading": "Loading quotas…",
+  "status.empty": "No accounts found.",
+  "row.remaining": "{{window}} remaining quota",
+  "row.reset": "resets in {{time}}",
+  "row.error": "error: {{reason}}",
+  "row.empty": "no quota data"
+}

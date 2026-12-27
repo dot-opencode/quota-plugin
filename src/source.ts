@@ -1,22 +1,7 @@
 import { getStore } from "./store.ts"
-import type { AccountQuota, QuotaWindow } from "./types.ts"
+import type { AccountQuota, ProviderMeta, QuotaWindow } from "./types.ts"
 
-export type { AccountQuota, QuotaWindow }
-
-export interface ProviderMeta {
-  id: string
-  name?: string
-  /** OpenCode providerIDs mapping to this provider. */
-  providerIDs?: string[]
-  /** Lowercase model id prefixes. */
-  modelPrefixes?: string[]
-  /** RegExp source, matched case-insensitively. */
-  modelPattern?: string
-  /** Absolute path to a png. */
-  logo?: string
-  /** Default true; false = the base neither backs off nor applies minInterval for this provider. */
-  backoff?: boolean
-}
+export type { AccountQuota, ProviderMeta, QuotaWindow }
 
 export interface AccountRef {
   provider: string

@@ -1,6 +1,6 @@
 {
   "name": "opencode-cpa-quota",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "OpenCode plugin: CLIProxyAPI subscription quotas in the TUI and GUI",
   "license": "MIT",
   "repository": {
@@ -13,7 +13,7 @@
     "./server": "./server.ts",
     "./source": "./src/source.ts",
     "./tui": "./tui.tsx",
-    "./gui-experimental": "./dist/gui-experimental.cjs"
+    "./gui-experimental": "./gui/plugin.toml"
   },
   "files": [
     "server.ts",
@@ -21,18 +21,17 @@
     "tui.tsx",
     "tsconfig.json",
     "src",
+    "gui",
     "assets",
-    "dist",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "test": "bun test",
-    "build:gui": "vite build"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p gui",
+    "test": "bun test"
   },
   "dependencies": {
-    "@opencode/plugin": "2.5.1"
+    "@opencode/plugin": "2.6.7"
   },
   "peerDependencies": {
     "@opentui/core": ">=0.8.0",
@@ -41,14 +40,12 @@
     "effect": ">=4.0.1"
   },
   "devDependencies": {
-    "@opencode/theme": "2.5.1",
+    "@opencode/theme": "2.6.7",
     "@opentui/core": "0.9.13",
     "@opentui/solid": "0.9.13",
     "@types/bun": "latest",
     "solid-js": "1.9.17",
     "typescript": "5.8.2",
-    "effect": "4.1.0",
-    "vite": "^7.0.0",
-    "vite-plugin-solid": "^2.11.0"
+    "effect": "4.1.0"
   }
 }

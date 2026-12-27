@@ -5,7 +5,7 @@ import { createEffect, createSignal, Index, onMount, Show, type JSX } from "soli
 import { TextAttributes } from "@opentui/core"
 import type { ResolvedTheme } from "@opencode/theme/tui"
 import { QuotaRpc } from "./rpc.ts"
-import { fromWire, type Snapshot, type WireSnapshot } from "./snapshot.ts"
+import { fromWire, type Snapshot, type WireSnapshot } from "../gui/snapshot.ts"
 import {
   barFill,
   compactSegments,
@@ -16,7 +16,7 @@ import {
   type ReportGroup,
   type Segment,
   type Tone,
-} from "./format.ts"
+} from "../gui/format.ts"
 
 // Providers whose logo failed to load fall back to the text name.
 const [brokenLogos, setBrokenLogos] = createSignal<Record<string, boolean>>({})

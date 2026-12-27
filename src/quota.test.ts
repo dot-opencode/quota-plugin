@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test"
-import { compactLine, compactSegments, fullReport, providerForModel, toneFor } from "./format.ts"
+import { compactLine, compactSegments, fullReport, providerForModel, toneFor } from "../gui/format.ts"
 import type { AccountQuota } from "./types.ts"
 import { CPA_PROVIDERS as P } from "./sources/cpa/index.ts"
-import { reportGroups, type ProviderMeta } from "./format.ts"
+import { reportGroups, type ProviderMeta } from "../gui/format.ts"
 
 const acc = (provider: string, account: string, r5: number, r7: number, extra: Partial<AccountQuota> = {}): AccountQuota => ({
   provider,

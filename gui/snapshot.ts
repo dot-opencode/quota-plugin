@@ -1,5 +1,4 @@
-import type { ProviderMeta } from "./source.ts"
-import type { AccountQuota } from "./types.ts"
+import type { AccountQuota, ProviderMeta } from "../src/types.ts"
 
 /** JSON-safe form of AccountQuota: Dates travel as epoch milliseconds. */
 export interface WireWindow {

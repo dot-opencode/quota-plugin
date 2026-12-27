@@ -5,7 +5,7 @@ import { createApi } from "./sources/cpa/api.ts"
 import { loadConfig, type Config } from "./sources/cpa/config.ts"
 import { createCpaSource } from "./sources/cpa/index.ts"
 import { QuotaRpc } from "./rpc.ts"
-import { toWire } from "./snapshot.ts"
+import { toWire } from "../gui/snapshot.ts"
 import { getStore, type Listener, type Poller } from "./store.ts"
 
 /**

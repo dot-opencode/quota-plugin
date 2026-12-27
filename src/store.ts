@@ -1,6 +1,6 @@
 import type { FetchAllResult } from "./base.ts"
 import type { QuotaSource } from "./source.ts"
-import type { Snapshot } from "./snapshot.ts"
+import type { Snapshot } from "../gui/snapshot.ts"
 import type { AccountQuota } from "./types.ts"
 
 export interface AccountState {

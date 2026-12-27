@@ -1,5 +1,4 @@
-import type { ProviderMeta } from "./source.ts"
-import type { AccountQuota, QuotaWindow } from "./types.ts"
+import type { AccountQuota, ProviderMeta, QuotaWindow } from "../src/types.ts"
 
 export type { ProviderMeta }
 

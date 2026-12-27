@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { fromWire, toWire, type Snapshot } from "./snapshot.ts"
+import { fromWire, toWire, type Snapshot } from "../gui/snapshot.ts"
 
 test("snapshot survives JSON round trip with Dates restored", () => {
   const s: Snapshot = {
