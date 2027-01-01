@@ -11,6 +11,7 @@ export interface WireWindow {
 export interface WireAccount {
   provider: string
   account: string
+  id?: string
   plan?: string
   windows: readonly WireWindow[]
   error?: string
@@ -61,6 +62,7 @@ export function toWire(s: Snapshot): WireSnapshot {
       clean({
         provider: a.provider,
         account: a.account,
+        id: a.id,
         plan: a.plan,
         error: a.error,
         staleSince: ms(a.staleSince),
@@ -80,6 +82,7 @@ export function fromWire(w: WireSnapshot): Snapshot {
     accounts: w.accounts?.map((a) => ({
       provider: a.provider,
       account: a.account,
+      ...(a.id !== undefined ? { id: a.id } : {}),
       plan: a.plan,
       error: a.error,
       staleSince: date(a.staleSince),

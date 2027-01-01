@@ -19,7 +19,7 @@ function claudeRefs(res: QuotaResponse): AccountRef[] {
   for (const a of Array.isArray(res.claude) ? res.claude : []) {
     if (a?.auth_index === undefined || a?.auth_index === null || String(a.auth_index) === "") continue
     const key = String(a.auth_index)
-    out.push({ provider: "claude", key, account: str(a.email) ?? str(a.label) ?? key, data: a })
+    out.push({ provider: "claude", key, account: str(a.email) ?? str(a.label) ?? key, label: str(a.label), data: a })
   }
   return out
 }
@@ -29,7 +29,7 @@ function codexRefs(res: QuotaResponse): AccountRef[] {
   for (const e of Array.isArray(res.codex) ? res.codex : []) {
     if (!e || e.auth_index === undefined || e.auth_index === null || String(e.auth_index) === "") continue
     const key = String(e.auth_index)
-    out.push({ provider: "codex", key, account: str(e.email) ?? str(e.label) ?? key, data: e })
+    out.push({ provider: "codex", key, account: str(e.email) ?? str(e.label) ?? key, label: str(e.label), data: e })
   }
   return out
 }

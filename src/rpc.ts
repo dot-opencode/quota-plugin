@@ -11,6 +11,7 @@ const Window = Schema.Struct({
 const Account = Schema.Struct({
   provider: Schema.String,
   account: Schema.String,
+  id: Schema.optional(Schema.String),
   plan: Schema.optional(Schema.String),
   windows: Schema.Array(Window),
   error: Schema.optional(Schema.String),

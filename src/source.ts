@@ -7,10 +7,12 @@ export interface AccountRef {
   provider: string
   key: string
   account: string
+  /** Tells accounts of one name apart, where the source knows a better word than a number. */
+  label?: string
   data?: unknown
 }
 
-export type FetchResult = Omit<AccountQuota, "provider" | "account"> | { error: string; retryAfterMs?: number }
+export type FetchResult = Omit<AccountQuota, "provider" | "account" | "id"> | { error: string; retryAfterMs?: number }
 
 export interface QuotaSource {
   id: string

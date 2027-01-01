@@ -201,6 +201,22 @@ interface SourceOut {
   failed: boolean
 }
 
+/**
+ * The names to show, by ref: accounts of one provider and name get their label where it tells
+ * them apart, else a number. Numbers go by key, so they don't depend on the order of the list.
+ */
+export function accountNames(refs: readonly AccountRef[]): string[] {
+  return refs.map((ref) => {
+    const same = refs.filter((r) => r.provider === ref.provider && r.account === ref.account)
+    if (same.length < 2) return ref.account
+    const labels = new Set(same.map((r) => r.label))
+    if (ref.label && labels.size === same.length && !labels.has(undefined) && !labels.has(ref.account))
+      return `${ref.account} (${ref.label})`
+    const keys = same.map((r) => r.key).sort()
+    return `${ref.account} (${keys.indexOf(ref.key) + 1})`
+  })
+}
+
 async function runSource(src: QuotaSource, force: boolean, now: number): Promise<SourceOut> {
   const last = () => store.lastAccounts.get(src.id) ?? []
   const fatal = (e: unknown): boolean => {
@@ -302,7 +318,13 @@ async function runSource(src: QuotaSource, force: boolean, now: number): Promise
   if (pending.length) saveState()
 
   store.rejected.delete(src.id)
-  const accounts = slots as AccountQuota[]
+  // Here for all at once: a remembered answer may be from before the account had an id or a namesake.
+  const names = accountNames(refs)
+  const accounts = (slots as AccountQuota[]).map((a, i) => ({
+    ...a,
+    account: names[i]!,
+    id: `${src.id}:${refs[i]!.provider}:${refs[i]!.key}`,
+  }))
   store.lastAccounts.set(src.id, accounts)
   return { accounts, failed: false }
 }

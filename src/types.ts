@@ -8,7 +8,10 @@ export interface QuotaWindow {
 
 export interface AccountQuota {
   provider: string
+  /** The name to show; told apart where a source has several of one name. */
   account: string
+  /** Stable and opaque: `source:provider:key`. Two accounts can have one name, never one id. */
+  id?: string
   plan?: string
   windows: QuotaWindow[]
   error?: string

@@ -203,6 +203,21 @@ describe("codex entries", () => {
     expect(pct5([r[1]!])).toBe(80)
     expect(r[2]!.error).toBe("boom")
   })
+
+  test("two subscriptions of one name have ids and names of their own, whatever the order", async () => {
+    const entry = (auth_index: string, left: number, label?: string) => ({ auth_index, email: "me@x", label, usage: { five_hour: { utilization: 100 - left } } })
+    const read = async (claude: any[]) => {
+      clearCache()
+      const r = await fetchAllQuotas({ quota: async () => ({ claude }) } as Api, "", true, t0)
+      return Object.fromEntries(r.map((a) => [a.id, [a.account, a.windows[0]!.remainingPct]]))
+    }
+    const numbered = { "cpa:claude:a": ["me@x (1)", 100], "cpa:claude:b": ["me@x (2)", 43] }
+    expect(await read([entry("a", 100), entry("b", 43)])).toEqual(numbered)
+    expect(await read([entry("b", 43), entry("a", 100)])).toEqual(numbered)
+    expect(await read([entry("a", 100, "me@x"), entry("b", 43, "me@x")])).toEqual(numbered)
+    expect(await read([entry("a", 100, "Max"), entry("b", 43, "Team")])).toEqual({ "cpa:claude:a": ["me@x (Max)", 100], "cpa:claude:b": ["me@x (Team)", 43] })
+    expect(await read([entry("a", 100, "Max")])).toEqual({ "cpa:claude:a": ["me@x", 100] })
+  })
 })
 
 describe("backoff and stale values", () => {

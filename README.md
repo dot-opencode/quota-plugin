@@ -6,7 +6,7 @@ Requirements: OpenCode V2 and CLIProxyAPI v8.0.58 with the standalone [quota-api
 
 ## Architecture
 
-- **Base** (`src/base.ts`, `src/server.ts`): generic and source-agnostic. Polling timer, 30 s result cache (`force` skips it), in-flight dedupe, per-account backoff (5 min doubling to 30 min, or `Retry-After`), per-provider min interval, and persisted state (keys `source:provider:key`; legacy `provider:auth_index` keys migrate to `cpa:`). It publishes snapshots over RPC (`cpa-quota`: method `get`, event `changed`; contract in `src/rpc.ts`). The snapshot carries `accounts`, `providers` (metadata of all registered sources) and `rejected` (e.g. `cpa: invalid key (401)`).
+- **Base** (`src/base.ts`, `src/server.ts`): generic and source-agnostic. Polling timer, 30 s result cache (`force` skips it), in-flight dedupe, per-account backoff (5 min doubling to 30 min, or `Retry-After`), per-provider min interval, and persisted state (keys `source:provider:key`; legacy `provider:auth_index` keys migrate to `cpa:`). It publishes snapshots over RPC (`cpa-quota`: method `get`, event `changed`; contract in `src/rpc.ts`). The snapshot carries `accounts` (each with a stable `id`, `source:provider:key`: two subscriptions can have one name), `providers` (metadata of all registered sources) and `rejected` (e.g. `cpa: invalid key (401)`).
 - **Sources** (`src/source.ts`, public as `opencode-cpa-quota/source`): a `QuotaSource` lists accounts and fetches quotas for them; sources are independent (one failing never blocks another). The registry lives on `globalThis`, see below.
 - **Built-in CPA source** (`src/sources/cpa/`): the CLIProxyAPI implementation (quota route client, Claude/Codex parsers). The server plugin registers it when both the URL and key are present.
 - **TUI plugin** (`tui.tsx` → `src/tui.tsx`) only displays: it calls `get` once, listens to `changed`, and `/quota` calls `get({ force: true })`. If the server plugin isn't loaded, the footer shows `quota: n/a`.
@@ -67,7 +67,7 @@ fetch, not the time until inference quota resets.
 Other OpenCode plugins can add their own quota providers. A source implements `QuotaSource` from `opencode-cpa-quota/source`:
 
 - `id`, `providers` (`ProviderMeta[]`: `id`, optional `name`, `providerIDs`, `modelPrefixes`, `modelPattern`, `logo` (absolute png path), `backoff`; `backoff: false` makes the base skip backoff and min-interval filtering for that provider);
-- `listAccounts()` → `AccountRef[]` (`provider`, stable `key`, display `account`, optional `data`);
+- `listAccounts()` → `AccountRef[]` (`provider`, stable `key`, display `account`, optional `label` and `data`). Accounts of one name are shown as `name (label)`, or numbered when the labels don't tell them apart;
 - `fetch(refs)` → `Map<ref.key, FetchResult>`: either quota data (`plan?`, `windows`, ...) or `{ error, retryAfterMs? }`. A missing key counts as an error. Accounts that are in backoff are not passed to `fetch`;
 - optional `fatal(e)`: return a message for errors that must stop polling the source (e.g. a bad key); it appears in `snapshot.rejected` as `<id>: <message>` until a forced refresh succeeds.
 
