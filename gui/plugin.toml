@@ -1,7 +1,7 @@
 #:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
 id = "cpa-quota"
 name = "Subscription quotas"
-version = "0.7.0"
+version = "0.8.0"
 contract = "1.22"
 entry = "init.ts"
 description = "Remaining Claude and Codex subscription quotas"

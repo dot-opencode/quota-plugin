@@ -1,6 +1,6 @@
 {
   "name": "opencode-cpa-quota",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "OpenCode plugin: CLIProxyAPI subscription quotas in the TUI and GUI",
   "license": "MIT",
   "repository": {
